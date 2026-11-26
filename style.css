@@ -1,0 +1,276 @@
+/* =========================================
+   RESET & PENGATURAN DASAR
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #432818 0%, #99582a 50%, #bb9457 100%);
+    color: #fff8f0;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+/* =========================================
+   ANIMASI DAUN GUGUR (AUTUMN LEAVES)
+   ========================================= */
+.leaves-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.leaf {
+    position: absolute;
+    top: -10%;
+    user-select: none;
+    opacity: 0.85;
+    animation: fallAutumn linear infinite;
+}
+
+@keyframes fallAutumn {
+    0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0.9;
+    }
+    50% {
+        transform: translateY(50vh) translateX(35px) rotate(180deg);
+    }
+    100% {
+        transform: translateY(110vh) translateX(-25px) rotate(360deg);
+        opacity: 0.2;
+    }
+}
+
+.leaf:nth-child(1) { left: 8%; font-size: 1.4rem; animation-duration: 9s; animation-delay: 0s; }
+.leaf:nth-child(2) { left: 20%; font-size: 1.1rem; animation-duration: 12s; animation-delay: 2s; }
+.leaf:nth-child(3) { left: 34%; font-size: 1.6rem; animation-duration: 10s; animation-delay: 4s; }
+.leaf:nth-child(4) { left: 48%; font-size: 1.2rem; animation-duration: 13s; animation-delay: 1s; }
+.leaf:nth-child(5) { left: 62%; font-size: 1.5rem; animation-duration: 8.5s; animation-delay: 3s; }
+.leaf:nth-child(6) { left: 75%; font-size: 1.1rem; animation-duration: 11s; animation-delay: 5s; }
+.leaf:nth-child(7) { left: 86%; font-size: 1.4rem; animation-duration: 12.5s; animation-delay: 1.5s; }
+.leaf:nth-child(8) { left: 94%; font-size: 1.2rem; animation-duration: 9.5s; animation-delay: 3.5s; }
+
+/* =========================================
+   KARTU UTAMA (WARM GLASS CARD)
+   ========================================= */
+.card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    background: rgba(67, 40, 24, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 230, 167, 0.35);
+    border-radius: 26px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(34, 17, 7, 0.45),
+                inset 0 0 20px rgba(255, 230, 167, 0.12);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Ikon Dekorasi Atas */
+.autumn-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    background: linear-gradient(135deg, #ffe6a7, #f4a261);
+    border-radius: 50%;
+    font-size: 2rem;
+    margin-bottom: 16px;
+    box-shadow: 0 0 20px rgba(244, 162, 97, 0.55);
+    border: 3px solid #fff8f0;
+}
+
+.season-tag {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ffe6a7;
+    margin-bottom: 6px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #fff8f0;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: #f3d5b5;
+    font-weight: 300;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+/* Garis Pemisah */
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, rgba(255, 230, 167, 0.6), transparent);
+}
+
+/* =========================================
+   DAFTAR TOMBOL BERURUTAN (ORDERED LIST)
+   ========================================= */
+.link-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 15px 20px;
+    text-decoration: none;
+    border-radius: 16px;
+    font-weight: 500;
+    font-size: 0.98rem;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.btn-arrow {
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+}
+
+/* Tombol 1: Cream / Golden Wheat */
+.btn-surat {
+    background: linear-gradient(135deg, #ffe6a7 0%, #f4a261 100%);
+    color: #432818;
+    box-shadow: 0 6px 18px rgba(67, 40, 24, 0.3);
+}
+
+.btn-surat .num-badge {
+    background: rgba(67, 40, 24, 0.15);
+    color: #432818;
+}
+
+.btn-surat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(244, 162, 97, 0.45);
+}
+
+/* Tombol 2: Burnt Terracotta / Pumpkin Orange */
+.btn-web {
+    background: linear-gradient(135deg, #e76f51 0%, #c8553d 100%);
+    color: #fff8f0;
+    box-shadow: 0 6px 18px rgba(200, 85, 61, 0.35);
+}
+
+.btn-web:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(231, 111, 81, 0.5);
+}
+
+/* Tombol 3: Deep Maple Maroon */
+.btn-ppt {
+    background: linear-gradient(135deg, #9e2a2b 0%, #6f1d1b 100%);
+    color: #fff8f0;
+    box-shadow: 0 6px 18px rgba(111, 29, 27, 0.35);
+}
+
+.btn-ppt:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(158, 42, 43, 0.5);
+}
+
+.btn-link:hover .btn-arrow {
+    transform: translateX(5px);
+}
+
+.btn-link:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+    margin-top: 28px;
+    font-size: 0.78rem;
+    color: rgba(255, 230, 167, 0.8);
+}
+
+/* Responsif untuk layar HP kecil */
+@media (max-width: 400px) {
+    .card {
+        padding: 32px 20px;
+    }
+
+    h1 {
+        font-size: 1.55rem;
+    }
+
+    .btn-link {
+        padding: 14px 16px;
+        font-size: 0.92rem;
+    }
+}
